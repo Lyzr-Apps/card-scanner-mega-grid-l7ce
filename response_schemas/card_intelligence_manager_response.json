@@ -1,0 +1,110 @@
+{
+  "agent_name": "Card Intelligence Manager",
+  "agent_id": "6998baefe5ae4890f6e2bea6",
+  "description": "Coordinates card recognition, grading, and pricing sub-agents; aggregates all results into a unified card report with identity, grade estimate, authenticity score, and market valuation.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "card_identity": {
+      "card_name": "string",
+      "set_name": "string",
+      "edition": "string",
+      "year": "string",
+      "category": "string",
+      "rarity": "string",
+      "print_run": "string",
+      "counterfeit_probability": "number",
+      "confidence_score": "number",
+      "flagged_anomalies": [
+        "string"
+      ]
+    },
+    "grading": {
+      "overall_grade": "number",
+      "grade_label": "string",
+      "centering_score": "number",
+      "corners_score": "number",
+      "edges_score": "number",
+      "surface_score": "number",
+      "psa_population": "number",
+      "bgs_population": "number",
+      "estimated_graded_value": "number"
+    },
+    "pricing": {
+      "fair_market_value": "number",
+      "price_low": "number",
+      "price_mid": "number",
+      "price_high": "number",
+      "trend_direction": "string",
+      "trend_percentage": "number",
+      "sale_recommendation": "string",
+      "marketplace_prices": [
+        {
+          "marketplace": "string",
+          "last_sold_price": "number",
+          "last_sold_date": "string",
+          "listing_url": "string"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "string",
+          "price": "number"
+        }
+      ]
+    },
+    "summary": "string"
+  },
+  "example_response": {
+    "card_identity": {
+      "card_name": "sample string",
+      "set_name": "sample string",
+      "edition": "sample string",
+      "year": "sample string",
+      "category": "sample string",
+      "rarity": "sample string",
+      "print_run": "sample string",
+      "counterfeit_probability": 0,
+      "confidence_score": 0,
+      "flagged_anomalies": [
+        "sample string"
+      ]
+    },
+    "grading": {
+      "overall_grade": 0,
+      "grade_label": "sample string",
+      "centering_score": 0,
+      "corners_score": 0,
+      "edges_score": 0,
+      "surface_score": 0,
+      "psa_population": 0,
+      "bgs_population": 0,
+      "estimated_graded_value": 0
+    },
+    "pricing": {
+      "fair_market_value": 0,
+      "price_low": 0,
+      "price_mid": 0,
+      "price_high": 0,
+      "trend_direction": "sample string",
+      "trend_percentage": 0,
+      "sale_recommendation": "sample string",
+      "marketplace_prices": [
+        {
+          "marketplace": "sample string",
+          "last_sold_price": 0,
+          "last_sold_date": "sample string",
+          "listing_url": "sample string"
+        }
+      ],
+      "price_history": [
+        {
+          "date": "sample string",
+          "price": 0
+        }
+      ]
+    },
+    "summary": "sample string"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "agent_name": "Portfolio Tracker Agent",
+  "agent_id": "6998baf0a84911a83d1ac15d",
+  "description": "Manages user's saved collection; calculates total portfolio value, tracks historical price changes per card, identifies cards trending up/down, and surfaces sale timing recommendations.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "total_portfolio_value": "number",
+    "total_cards": "number",
+    "value_change_30d": "number",
+    "value_change_percentage": "number",
+    "portfolio_history": [
+      {
+        "date": "string",
+        "value": "number"
+      }
+    ],
+    "cards": [
+      {
+        "card_name": "string",
+        "set_name": "string",
+        "category": "string",
+        "current_value": "number",
+        "purchase_price": "number",
+        "grade_estimate": "number",
+        "trend_direction": "string",
+        "trend_percentage": "number",
+        "sale_recommendation": "string",
+        "price_history": [
+          {
+            "date": "string",
+            "price": "number"
+          }
+        ]
+      }
+    ],
+    "sale_alerts": [
+      {
+        "card_name": "string",
+        "current_value": "number",
+        "reason": "string",
+        "urgency": "string"
+      }
+    ],
+    "summary": "string"
+  },
+  "example_response": {
+    "total_portfolio_value": 0,
+    "total_cards": 0,
+    "value_change_30d": 0,
+    "value_change_percentage": 0,
+    "portfolio_history": [
+      {
+        "date": "sample string",
+        "value": 0
+      }
+    ],
+    "cards": [
+      {
+        "card_name": "sample string",
+        "set_name": "sample string",
+        "category": "sample string",
+        "current_value": 0,
+        "purchase_price": 0,
+        "grade_estimate": 0,
+        "trend_direction": "sample string",
+        "trend_percentage": 0,
+        "sale_recommendation": "sample string",
+        "price_history": [
+          {
+            "date": "sample string",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "sale_alerts": [
+      {
+        "card_name": "sample string",
+        "current_value": 0,
+        "reason": "sample string",
+        "urgency": "sample string"
+      }
+    ],
+    "summary": "sample string"
+  }
+}

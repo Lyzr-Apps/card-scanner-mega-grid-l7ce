@@ -1,0 +1,80 @@
+{
+  "project": "CardVault AI - Ultimate Card Scanner & Valuation Engine",
+  "agents": {
+    "card_intelligence_manager": {
+      "agent_id": "6998baefe5ae4890f6e2bea6",
+      "name": "Card Intelligence Manager",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "managed_agents": [
+        "6998bac5e5ae4890f6e2be9e",
+        "6998bac6e5ae4890f6e2bea0",
+        "6998bac6a84911a83d1ac158"
+      ],
+      "response_schema_file": "response_schemas/card_intelligence_manager_response.json"
+    },
+    "card_recognition_agent": {
+      "agent_id": "6998bac5e5ae4890f6e2be9e",
+      "name": "Card Recognition Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.1,
+      "parent_manager": "6998baefe5ae4890f6e2bea6",
+      "response_schema_file": "response_schemas/card_recognition_agent_response.json"
+    },
+    "condition_grading_agent": {
+      "agent_id": "6998bac6e5ae4890f6e2bea0",
+      "name": "Condition & Grading Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.1,
+      "parent_manager": "6998baefe5ae4890f6e2bea6",
+      "response_schema_file": "response_schemas/condition_grading_agent_response.json"
+    },
+    "price_aggregation_agent": {
+      "agent_id": "6998bac6a84911a83d1ac158",
+      "name": "Price Aggregation Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.1,
+      "parent_manager": "6998baefe5ae4890f6e2bea6",
+      "response_schema_file": "response_schemas/price_aggregation_agent_response.json"
+    },
+    "portfolio_tracker_agent": {
+      "agent_id": "6998baf0a84911a83d1ac15d",
+      "name": "Portfolio Tracker Agent",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "response_schema_file": "response_schemas/portfolio_tracker_agent_response.json"
+    }
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Card Image / User Query", "nodeCategory": "input"},
+      {"id": "manager_agent", "type": "Agent", "label": "Card Intelligence Manager", "nodeCategory": "agent", "agent_id": "6998baefe5ae4890f6e2bea6"},
+      {"id": "recognition_agent", "type": "Agent", "label": "Card Recognition Agent", "nodeCategory": "agent", "agent_id": "6998bac5e5ae4890f6e2be9e"},
+      {"id": "grading_agent", "type": "Agent", "label": "Condition & Grading Agent", "nodeCategory": "agent", "agent_id": "6998bac6e5ae4890f6e2bea0"},
+      {"id": "price_agent", "type": "Agent", "label": "Price Aggregation Agent", "nodeCategory": "agent", "agent_id": "6998bac6a84911a83d1ac158"},
+      {"id": "portfolio_agent", "type": "Agent", "label": "Portfolio Tracker Agent", "nodeCategory": "agent", "agent_id": "6998baf0a84911a83d1ac15d"},
+      {"id": "output_node", "type": "Output", "label": "Card Report / Portfolio Data", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "manager_agent"},
+      {"source": "manager_agent", "target": "recognition_agent"},
+      {"source": "manager_agent", "target": "grading_agent"},
+      {"source": "manager_agent", "target": "price_agent"},
+      {"source": "recognition_agent", "target": "output_node"},
+      {"source": "grading_agent", "target": "output_node"},
+      {"source": "price_agent", "target": "output_node"},
+      {"source": "input_node", "target": "portfolio_agent"},
+      {"source": "portfolio_agent", "target": "output_node"}
+    ]
+  }
+}

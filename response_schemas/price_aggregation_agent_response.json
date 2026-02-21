@@ -1,0 +1,54 @@
+{
+  "agent_name": "Price Aggregation Agent",
+  "agent_id": "6998bac6a84911a83d1ac158",
+  "description": "Queries eBay sold listings, TCGPlayer, Cardmarket, StockX, PWCC, Goldin, and 130Point; calculates fair market value, price range, trend direction, and optimal sale recommendation.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "fair_market_value": "number",
+    "price_low": "number",
+    "price_mid": "number",
+    "price_high": "number",
+    "trend_direction": "string",
+    "trend_percentage": "number",
+    "sale_recommendation": "string",
+    "marketplace_prices": [
+      {
+        "marketplace": "string",
+        "last_sold_price": "number",
+        "last_sold_date": "string",
+        "listing_url": "string"
+      }
+    ],
+    "price_history": [
+      {
+        "date": "string",
+        "price": "number"
+      }
+    ]
+  },
+  "example_response": {
+    "fair_market_value": 0,
+    "price_low": 0,
+    "price_mid": 0,
+    "price_high": 0,
+    "trend_direction": "sample string",
+    "trend_percentage": 0,
+    "sale_recommendation": "sample string",
+    "marketplace_prices": [
+      {
+        "marketplace": "sample string",
+        "last_sold_price": 0,
+        "last_sold_date": "sample string",
+        "listing_url": "sample string"
+      }
+    ],
+    "price_history": [
+      {
+        "date": "sample string",
+        "price": 0
+      }
+    ]
+  }
+}

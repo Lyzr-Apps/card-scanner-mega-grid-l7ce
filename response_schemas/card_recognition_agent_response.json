@@ -1,0 +1,32 @@
+{
+  "agent_name": "Card Recognition Agent",
+  "agent_id": "6998bac5e5ae4890f6e2be9e",
+  "description": "Identifies card name, set, edition, rarity, print run, and counterfeit probability using visual AI recognition and taxonomy analysis.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "card_name": "string",
+    "set_name": "string",
+    "edition": "string",
+    "year": "string",
+    "category": "string",
+    "rarity": "string",
+    "print_run": "string",
+    "counterfeit_probability": "number",
+    "confidence_score": "number",
+    "flagged_anomalies": ["string"]
+  },
+  "example_response": {
+    "card_name": "sample string",
+    "set_name": "sample string",
+    "edition": "sample string",
+    "year": "sample string",
+    "category": "sample string",
+    "rarity": "sample string",
+    "print_run": "sample string",
+    "counterfeit_probability": 0,
+    "confidence_score": 0,
+    "flagged_anomalies": ["sample string"]
+  }
+}

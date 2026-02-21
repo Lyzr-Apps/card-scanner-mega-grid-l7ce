@@ -1,0 +1,32 @@
+{
+  "agent_name": "Condition & Grading Agent",
+  "agent_id": "6998bac6e5ae4890f6e2bea0",
+  "description": "Analyzes card image for surface condition, centering, corners, edges; produces PSA/BGS-equivalent grade estimate and cross-references population reports.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "overall_grade": "number",
+    "grade_label": "string",
+    "centering_score": "number",
+    "corners_score": "number",
+    "edges_score": "number",
+    "surface_score": "number",
+    "psa_population": "number",
+    "bgs_population": "number",
+    "estimated_graded_value": "number",
+    "condition_notes": "string"
+  },
+  "example_response": {
+    "overall_grade": 0,
+    "grade_label": "sample string",
+    "centering_score": 0,
+    "corners_score": 0,
+    "edges_score": 0,
+    "surface_score": 0,
+    "psa_population": 0,
+    "bgs_population": 0,
+    "estimated_graded_value": 0,
+    "condition_notes": "sample string"
+  }
+}
