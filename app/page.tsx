@@ -317,7 +317,7 @@ function ScanLoading({ stage }: { stage: string }) {
         <div className="flex items-center justify-center mb-6">
           <div className="relative">
             <div className="w-16 h-16 rounded-full border-4 border-[hsl(232,16%,28%)] border-t-[hsl(265,89%,72%)] animate-spin" />
-            <BiTargetLock className="absolute inset-0 m-auto w-6 h-6 text-[hsl(265,89%,72%)]" />
+            <img src="https://asset.lyzr.app/AJ4Pmm1N" alt="Kard Zcanner" className="absolute inset-0 m-auto w-8 h-8 rounded-full object-cover" />
           </div>
         </div>
         <h3 className="text-center text-lg font-bold text-[hsl(60,30%,96%)] mb-4">Analyzing Card</h3>
@@ -363,7 +363,7 @@ const SAMPLE_MARKET_DATA = [
 // ──────────────────────────────────
 // MAIN PAGE COMPONENT
 // ──────────────────────────────────
-export default function CardVaultAI() {
+export default function KardZcanner() {
   // Navigation
   const [activeTab, setActiveTab] = useState<TabType>('scan');
   const [activeView, setActiveView] = useState<ViewType>('main');
@@ -524,7 +524,7 @@ export default function CardVaultAI() {
 
   const shareReport = useCallback(() => {
     if (!currentScanResult) return;
-    const text = `CardVault AI Report: ${currentScanResult.card_identity.card_name} | ${currentScanResult.card_identity.set_name} | Grade: ${currentScanResult.grading.overall_grade} ${currentScanResult.grading.grade_label} | FMV: $${currentScanResult.pricing.fair_market_value?.toLocaleString()} | ${currentScanResult.pricing.sale_recommendation}`;
+    const text = `Kard Zcanner Report: ${currentScanResult.card_identity.card_name} | ${currentScanResult.card_identity.set_name} | Grade: ${currentScanResult.grading.overall_grade} ${currentScanResult.grading.grade_label} | FMV: $${currentScanResult.pricing.fair_market_value?.toLocaleString()} | ${currentScanResult.pricing.sale_recommendation}`;
     navigator.clipboard?.writeText(text);
   }, [currentScanResult]);
 
@@ -1425,11 +1425,9 @@ export default function CardVaultAI() {
       {/* Header */}
       <header className="sticky top-0 z-40 bg-[hsl(231,18%,12%)] border-b border-[hsl(232,16%,22%)] px-4 py-3 flex items-center justify-between backdrop-blur-xl">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 bg-[hsl(265,89%,72%)] rounded-lg flex items-center justify-center shadow-lg shadow-[hsl(265,89%,72%)]/20">
-            <BiTargetLock className="w-5 h-5 text-white" />
-          </div>
+          <img src="https://asset.lyzr.app/AJ4Pmm1N" alt="Kard Zcanner" className="w-9 h-9 rounded-lg object-cover shadow-lg shadow-[hsl(265,89%,72%)]/20" />
           <div>
-            <h1 className="text-base font-bold text-[hsl(60,30%,96%)] leading-none">CardVault AI</h1>
+            <h1 className="text-base font-bold text-[hsl(60,30%,96%)] leading-none">Kard Zcanner</h1>
             <p className="text-[10px] text-[hsl(228,10%,62%)] leading-none mt-0.5">Scan - ID - Price - Done</p>
           </div>
         </div>
